@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.exception.TransformerNotFoundException;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -18,8 +19,10 @@ import java.util.List;
 @RequestMapping("/api/admin")
 @CrossOrigin(origins = "*")
 @PreAuthorize("hasAuthority('ADMIN')")
-@AllArgsConstructor
+@RequiredArgsConstructor
+
 public class AdminController {
+
     private final AdminService adminService;
 
     @PostMapping("/transformer/create")

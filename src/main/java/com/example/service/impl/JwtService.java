@@ -16,7 +16,7 @@ import javax.xml.bind.DatatypeConverter;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY = "5E422E615D7C1D6F517A2443455E5D672E784D4428472B4B6250655368514D88";
+    private static final String SECRET_KEY = "5E422E615D7C1D6F517A2443455E5D672E784D4428472B4B6250655368514D81";
 
     public String extractUsername(String token) throws ExpiredJwtException {
         return extractClaim(token, Claims::getSubject);

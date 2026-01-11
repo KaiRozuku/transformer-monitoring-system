@@ -2,7 +2,6 @@ package com.example.controller;
 
 import com.example.dto.AlertDto;
 import com.example.dto.TransformerDto;
-import com.example.entity.mongo.TransformerStatus;
 import com.example.service.interfaces.OperatorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -29,11 +28,6 @@ public class OperatorController {
         System.out.println("Authorities: " + auth.getAuthorities());
         return ResponseEntity.ok(operatorService.getAllTransformers());
     }
-
-    /*@GetMapping("/transformers-status")
-    public ResponseEntity<List<TransformerStatus>> getAllTransformersStatus() {
-        return ResponseEntity.ok(operatorService.getAllTransformersStatus());
-    }*/
 
     @GetMapping("/transformers/{id}")
     public ResponseEntity<Optional<TransformerDto>> getTransformer(@PathVariable("id") Long id) {

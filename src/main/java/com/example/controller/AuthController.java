@@ -10,6 +10,8 @@ import com.example.service.impl.JwtService;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -25,6 +27,7 @@ import java.util.concurrent.TimeUnit;
 @CrossOrigin(origins = "*")
 
 public class AuthController {
+
     private final AuthService authService;
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
@@ -37,7 +40,9 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<MessageResponse> register(@RequestBody RegisterRequest request) {
         authService.register(request);
-        return ResponseEntity.ok(new MessageResponse("Registration successful"));
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(new MessageResponse("Registration successful"));
     }
 
     @PostMapping("/login")
@@ -56,7 +61,6 @@ public class AuthController {
         if (refreshToken == null || refreshToken.isEmpty()) {
             return ResponseEntity.badRequest().build();
         }
-
         String username;
         try {
             username = jwtService.extractUsername(refreshToken);

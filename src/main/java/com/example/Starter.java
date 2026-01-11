@@ -7,13 +7,12 @@ import com.example.dto.response.JwtResponse;
 import com.example.entity.mongo.TransformerStatus;
 import com.example.entity.postgres.Role;
 import com.example.exception.InvalidPasswordException;
-import com.example.service.impl.OperatorServiceImpl;
+import com.example.service.impl.UserServiceImplUUID;
 import com.example.service.interfaces.AuthService;
-import com.example.service.impl.CreatorServiceImpl;
-
 import com.example.service.interfaces.CreatorService;
 import com.example.service.interfaces.OperatorService;
 import com.example.service.interfaces.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -21,21 +20,17 @@ import java.util.Optional;
 import java.util.Scanner;
 
 @Component
+@RequiredArgsConstructor
 public class Starter implements CommandLineRunner {
 
     private final UserService userService;
+    private final UserServiceImplUUID uuid;
     private final AuthService authService;
     private final CreatorService creatorService;
     private String currentToken;
     private final Scanner scanner = new Scanner(System.in);
     private final OperatorService operatorService;
 
-    public Starter(UserService userService, AuthService authService, CreatorServiceImpl creatorService, OperatorServiceImpl operatorService) {
-        this.userService = userService;
-        this.authService = authService;
-        this.creatorService = creatorService;
-        this.operatorService = operatorService;
-    }
 
     @Override
     public void run(String... args) {
@@ -56,6 +51,8 @@ public class Starter implements CommandLineRunner {
                 case 10 -> showTransformerAlerts();
 //                case 11 -> processTransformerError();
                 case 12 -> showLoginDto();
+                case 77 -> createUserFromConsoleUUID();
+                case 78 -> showUsersUUID();
                 case 0 -> {
                     System.out.println("Exiting...");
                     return;
@@ -101,6 +98,10 @@ public class Starter implements CommandLineRunner {
 
     private void showUsers() {
         creatorService.getAllUsers().forEach(System.out::println);
+    }
+
+    private void showUsersUUID() {
+        uuid.getAllUsers().forEach(i -> System.out.println("/api/creator/users/" + i.getUserID() + "/role"));
     }
 
     private void showMenu() {
@@ -161,6 +162,38 @@ public class Starter implements CommandLineRunner {
         userService.createUser(user, role);
 
         System.out.println("\nUser created successfully!");
+        System.out.println("Email: " + user.email());
+        System.out.println("Name: " + user.nameUKR());
+        System.out.println("Role: " + role);
+    }
+
+    private void createUserFromConsoleUUID() {
+        System.out.println("\n=== Create User ===");
+
+        System.out.print("Email: ");
+        String email = scanner.nextLine().trim();
+
+        System.out.print("Name (UKR): ");
+        String nameUKR = scanner.nextLine().trim();
+
+        System.out.print("Password: ");
+        String password = scanner.nextLine().trim();
+
+        System.out.print("Do you want to make this user a CREATOR? (yes/no): ");
+        String creatorInput = scanner.nextLine().trim().toLowerCase();
+
+        Role role = creatorInput.equals("yes") ? Role.CREATOR : Role.UNDEFINED;
+
+        if (email.isBlank() || nameUKR.isBlank() || password.isBlank()) {
+            System.out.println("All fields are required!");
+            return;
+        }
+
+        RegisterRequest user = new RegisterRequest(nameUKR, email, password);
+        uuid.createUser(user, role);
+
+        System.out.println("\nUser created successfully!");
+        System.out.println("Email: " + user.email());
         System.out.println("Email: " + user.email());
         System.out.println("Name: " + user.nameUKR());
         System.out.println("Role: " + role);

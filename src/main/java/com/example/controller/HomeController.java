@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "*")
 
 public class HomeController {
+
     private final UserService userService;
 
     @GetMapping

@@ -5,6 +5,8 @@ import com.example.dto.response.MessageResponse;
 import com.example.entity.postgres.Role;
 import com.example.service.interfaces.CreatorService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -25,9 +27,6 @@ public class CreatorController {
 
     @GetMapping("/users")
     public ResponseEntity<List<UserDto>> getAllUsers() {
-        var auth = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("Logged in user: " + auth.getName());
-        System.out.println("Authorities: " + auth.getAuthorities());
         return ResponseEntity.ok(creatorService.getAllUsers());
     }
 
@@ -46,6 +45,6 @@ public class CreatorController {
             @PathVariable("id") Long id,
             @RequestParam("role") Role role) {
         creatorService.changeRoleOfUser(id, role);
-        return ResponseEntity.ok(new MessageResponse("Role updated successfully"));
+        return new ResponseEntity<>(new MessageResponse("Role updated successfully"), HttpStatus.OK);
     }
 }

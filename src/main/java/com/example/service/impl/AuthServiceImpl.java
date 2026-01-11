@@ -20,6 +20,7 @@ import com.example.service.interfaces.AuthService;
 import com.example.service.interfaces.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.example.repository.jpa.UserRepository;
@@ -55,7 +56,7 @@ public class AuthServiceImpl implements AuthService {
             throw new InvalidPasswordException();
         }
 
-        CustomUserDetails userDetails = new CustomUserDetails(user);
+        UserDetails userDetails = new CustomUserDetails(user);
 
         return new JwtResponse(
                 jwtService.generateToken(userDetails, TimeUnit.MINUTES.toMillis(15)),
@@ -95,7 +96,7 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.findUserByEmail(username)
                 .orElseThrow(UserNotFoundException::new);
 
-        CustomUserDetails userDetails = new CustomUserDetails(user);
+        UserDetails userDetails = new CustomUserDetails(user);
 
         return new JwtResponse(
                 jwtService.generateToken(userDetails, TimeUnit.MINUTES.toMillis(15)),

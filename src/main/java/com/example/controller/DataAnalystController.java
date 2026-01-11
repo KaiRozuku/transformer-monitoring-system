@@ -18,6 +18,7 @@ import java.util.List;
 
 @PreAuthorize("hasAuthority('DATA_ANALYST')")
 public class DataAnalystController {
+
     private final DataAnalystService analystService;
 
     @GetMapping("/send")
@@ -27,7 +28,6 @@ public class DataAnalystController {
 
     @GetMapping("/transformer/export/{id}")
     public ResponseEntity<TransformerDto> getTransformer(@PathVariable("id") Long id) {
-
         return ResponseEntity.ok(analystService.exportTransformer(id));
     }
 
@@ -39,19 +39,16 @@ public class DataAnalystController {
 
     @GetMapping("/transformers/export/all")
     public ResponseEntity<List<TransformerDto>> getAll() {
-
         return ResponseEntity.ok(analystService.exportAllTransformers());
     }
 
     @GetMapping("/alerts")
     public ResponseEntity<List<AlertDto>> getAllAlerts() {
-
         return ResponseEntity.ok(analystService.getAllErrors());
     }
 
     @GetMapping("/alerts/critical")
     public ResponseEntity<List<AlertDto>> getCriticalAlerts() {
-
         return ResponseEntity.ok(analystService.getCriticalAlerts());
     }
 
